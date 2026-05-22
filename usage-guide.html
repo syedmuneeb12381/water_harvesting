@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainwater Harvesting</title>
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <span style="font-size: 2rem; margin-right: 8px;">💧</span> 
+            <span class="fw-bold">Rain<span class="text-success">Save</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <div class="dropdown">
+  <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Cateogray
+  </button>
+  <ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="residential-area.html">Residential Area</a></li>
+    <li><a class="dropdown-item" href="commercial-area.html">Commercial Area</a></li>
+  </ul>
+</div>
+                <li class="nav-item"><a class="nav-link" href="./facts-&-methods.html">Facts & Methods</a></li>
+                <li class="nav-item"><a class="nav-link" href="./usage-guide.html">Usage Guide</a></li>
+                <li class="nav-item"><a class="nav-link" href="./latest-devolopments.html">Latest Devolopments</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact-us.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- Navbar End -->
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold">Usage & Maintenance Guide</h1>
+            <p class="text-muted">System ko sahi tareeqay se chalane aur saaf rakhne ki mukammal maloomat</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="accordion shadow-sm" id="guideAccordion">
+                    
+                    <!-- Step 1 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#step1">
+                                01. First Flush (Pehli Barish ka Pani)
+                            </button>
+                        </h2>
+                        <div id="step1" class="accordion-collapse collapse show" data-bs-parent="#guideAccordion">
+                            <div class="accordion-body">
+                                Barish shuru hote hi pehle 10-15 minute ka pani tank mein na jaane dein. Isse chhat ki dhool, mitti aur kachra saaf ho jata hai. Iske liye "First Flush Valve" ka istemal karein.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#step2">
+                                02. Filtration Process
+                            </button>
+                        </h2>
+                        <div id="step2" class="accordion-collapse collapse" data-bs-parent="#guideAccordion">
+                            <div class="accordion-body">
+                                Pani filter unit se guzarta hai jahan rait aur mesh filters baray kachray ko rok lete hain. Mahinay mein aik baar filter ki jali zaroor saaf karein.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#step3">
+                                03. Storage & Safety
+                            </button>
+                        </h2>
+                        <div id="step3" class="accordion-collapse collapse" data-bs-parent="#guideAccordion">
+                            <div class="accordion-body">
+                                Saaf pani storage tank mein jata hai. Hamesha check karein ke tank ka dhakkan airtight band ho taake machar ya roshni andar na jaye (roshni se algae/kai jam sakti hai).
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Usage Table -->
+                <div class="mt-5">
+                    <h4 class="fw-bold mb-3">Pani Kahan Istemal Karein?</h4>
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle">
+                            <thead class="table-success">
+                                <tr>
+                                    <th>Application</th>
+                                    <th>Instructions</th>
+                                    <th>Benefit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">Gardening</td>
+                                    <td>Direct pipes ya buckets ke zariye.</td>
+                                    <td>No Chlorine, better for plants.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Car Wash</td>
+                                    <td>High-pressure pump ke saath.</td>
+                                    <td>Saves 100+ liters per wash.</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Laundry</td>
+                                    <td>Washing machine ke connection ke saath.</td>
+                                    <td>Soft water, less soap needed.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 bg-success text-white p-4 mb-4 shadow">
+                    <h4 class="fw-bold">Safety Dos</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"> Barish se pehle chhat saaf karein.</li>
+                        <li class="mb-2"> Har 6 mahinay baad tank saaf karein.</li>
+                        <li class="mb-2"> Pipes ki leakage check karte rahein.</li>
+                    </ul>
+                </div>
+
+                <div class="card border-0 bg-danger text-white p-4 shadow">
+                    <h4 class="fw-bold">Important Don'ts</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"> Baghair ubaalay pani na piyein.</li>
+                        <li class="mb-2"> Open tanks ka istemal na karein.</li>
+                        <li class="mb-2"> Chemical wali chhat ka pani na bachayein.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+ <section class="methods-section py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Uses for Harvested Rainwater</h2>
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <img src="assets/usage img.1.jpg" class="img-fluid rounded shadow" alt="Rooftop Harvesting">
+                </div>
+                <div class="col-md-6 ps-md-5">
+                    <h3 class="text-success">Rainwater Benefits</h3>
+                    <p>Harvested rainwater is a versatile resource perfect for irrigating lawns, washing vehicles, and flushing toilets. With advanced purification, it can even provide safe drinking water while protecting the environment from urban flooding.</p>
+                </div>
+            </div>
+
+            <div class="row align-items-center flex-md-row-reverse mb-5">
+                <div class="col-md-6">
+                    <img src="assets/usage img.2.jpg" class="img-fluid rounded shadow" alt="Recharge Pit">
+                </div>
+                <div class="col-md-6 pe-md-5">
+                    <h3 class="text-success">Eco-Friendly Water Saving</h3>
+                    <p>Using rainwater cuts down your monthly utility bills and stops clean water from going to waste. It lowers the demand on city water supplies and keeps your local environment green.</p>
+                </div>
+            </div>
+
+            <div class=" align-items-center">
+                <div >
+                    <h3 class="text-success">Empowering Sustainability Through Rainwater Harvesting</h3>
+                    <p>Rainwater harvesting offers an immediate, impactful solution to global water scarcity by transforming free rainfall into a reliable secondary water supply. By capturing runoff from rooftops and clean surfaces, households and businesses can drastically reduce their reliance on stressed municipal grids and depleting groundwater reserves. This captured water is naturally soft and chemical-free, making it absolutely ideal for heavy-use applications like landscape irrigation, vehicle washing, laundry, and toilet flushing. When integrated with modern multi-stage filtration and UV disinfection systems, harvested rainwater can even be safely upgraded to meet strict potable standards for drinking and cooking. Ultimately, adopting this sustainable practice lowers monthly utility bills, mitigates damaging urban stormwater flooding, and fosters long-term environmental resilience right at home.</p>
+                </div>
+            </div>
+ </section>
+
+    <!-- Footer Section -->
+    <footer class="footer-section py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-12 mb-4">
+                    <h5 class="text-uppercase fw-bold">AquaSave</h5>
+                    <p class="small text-muted">Empowering communities to harvest rain and secure their water future.</p>
+                </div>
+                
+                <div class="col-md-12">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <div class="d-flex justify-content-center flex-wrap gap-4">
+                        <a href="index.html">Home</a>
+                        <a href="categories.html">Categories</a>
+                        <a href="facts-&-methods.html">Facts</a>
+                        <a href="usage-guide.html">Guide</a>
+                        <a href="latest-devolopments.html">Latest Developments</a>
+                        <a href="contact-us.html">Contact</a>
+                    </div>
+                    <hr class="my-4" style="border-color: #444;"/>
+                    <p class="small mb-0 text-muted">© 2024 AquaSave — Rainwater Harvesting Awareness Project</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts (Zaroori hain dropdown chalne ke liye) -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

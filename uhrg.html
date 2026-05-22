@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AquaSave — Rainwater Harvesting</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+
+  <style>
+    :root {
+      --green-deep:   #1a3a2a;
+      --green-mid:    #2d6a4f;
+      --green-light:  #52b788;
+      --green-pale:   #d8f3dc;
+      --water-blue:   #48cae4;
+      --water-dark:   #0077b6;
+      --cream:        #f8f5f0;
+      --text-dark:    #1a2e1e;
+      --text-muted:   #5a7060;
+    }
+
+    * { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+    }
+
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--green-deep) !important;
+      border-bottom: 3px solid var(--green-light);
+      padding: 0.8rem 1.5rem;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--green-pale) !important;
+      letter-spacing: 1px;
+    }
+    .navbar-brand span { color: var(--water-blue); }
+    .nav-link {
+      color: #b7e4c7 !important;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--water-blue) !important; }
+
+    /* ── PAGES ── */
+    .page { display: none; animation: fadeIn .4s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(135deg, var(--green-deep) 0%, #0d2b20 40%, var(--water-dark) 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(72,202,228,.15) 0%, transparent 70%);
+    }
+    .rain-drops { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
+    .drop {
+      position:absolute; width:2px; border-radius:2px;
+      background:linear-gradient(to bottom, transparent, rgba(72,202,228,.6));
+      animation: fall linear infinite;
+    }
+    @keyframes fall { from{transform:translateY(-100px);opacity:.8} to{transform:translateY(110vh);opacity:0} }
+    .hero-title {
+      font-size: clamp(2.8rem,6vw,5rem);
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 4px 30px rgba(0,0,0,.4);
+    }
+    .hero-title span { color: var(--water-blue); }
+    .hero-sub { color: #b7e4c7; font-size: 1.1rem; max-width: 520px; }
+    .btn-aqua {
+      background: var(--water-blue);
+      color: var(--green-deep);
+      font-weight: 700;
+      border: none;
+      padding: .7rem 2rem;
+      border-radius: 50px;
+      transition: all .25s;
+    }
+    .btn-aqua:hover { background:#fff; color:var(--green-deep); transform:translateY(-2px); box-shadow:0 8px 24px rgba(72,202,228,.4); }
+    .btn-outline-aqua {
+      border: 2px solid var(--water-blue);
+      color: var(--water-blue);
+      padding: .7rem 2rem;
+      border-radius: 50px;
+      background: transparent;
+      font-weight: 600;
+      transition: all .25s;
+    }
+    .btn-outline-aqua:hover { background:var(--water-blue); color:var(--green-deep); }
+
+    /* ── SECTION HEADER ── */
+    .section-header { text-align:center; margin-bottom:3rem; }
+    .section-header h2 { font-size:2.5rem; color:var(--green-deep); position:relative; display:inline-block; }
+    .section-header h2::after {
+      content:''; display:block; height:4px; width:60px;
+      background: linear-gradient(90deg, var(--green-light), var(--water-blue));
+      margin:.6rem auto 0; border-radius:2px;
+    }
+    .section-header p { color:var(--text-muted); max-width:600px; margin:.8rem auto 0; }
+
+    /* ── CARDS ── */
+    .eco-card {
+      border:none; border-radius:16px;
+      background:#fff;
+      box-shadow:0 4px 24px rgba(26,58,42,.08);
+      transition: transform .25s, box-shadow .25s;
+      height:100%;
+      overflow:hidden;
+    }
+    .eco-card:hover { transform:translateY(-6px); box-shadow:0 12px 40px rgba(26,58,42,.15); }
+    .eco-card .card-icon {
+      width:56px; height:56px; border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.6rem; margin-bottom:1rem;
+    }
+    .icon-green { background:var(--green-pale); color:var(--green-mid); }
+    .icon-blue  { background:#caf0f8; color:var(--water-dark); }
+
+    /* ── STATS ── */
+    .stat-bar {
+      background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      color:#fff; border-radius:20px; padding:3rem 2rem;
+    }
+    .stat-number { font-family:'Playfair Display',serif; font-size:3rem; color:var(--water-blue); }
+
+    /* ── CATEGORY CARDS ── */
+    .cat-card {
+      border-radius:20px; overflow:hidden; cursor:pointer;
+      transition:transform .25s, box-shadow .25s;
+      position:relative;
+    }
+    .cat-card:hover { transform:scale(1.02); box-shadow:0 16px 48px rgba(0,0,0,.2); }
+    .cat-card .overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 60%);
+    }
+    .cat-card .label {
+      position:absolute; bottom:1.5rem; left:1.5rem;
+      color:#fff; font-family:'Playfair Display',serif; font-size:1.8rem;
+    }
+    .cat-residential { background:linear-gradient(135deg,#2d6a4f,#52b788); min-height:280px; display:flex; align-items:center; justify-content:center; }
+    .cat-commercial  { background:linear-gradient(135deg,#023e8a,#0077b6); min-height:280px; display:flex; align-items:center; justify-content:center; }
+    .cat-icon { font-size:5rem; color:rgba(255,255,255,.3); }
+
+    /* ── PRODUCT TABLE ── */
+    .product-tag {
+      display:inline-block; padding:.25rem .8rem; border-radius:50px;
+      font-size:.75rem; font-weight:600;
+    }
+    .tag-green { background:var(--green-pale); color:var(--green-mid); }
+    .tag-blue  { background:#caf0f8; color:var(--water-dark); }
+
+    /* ── FACTS ── */
+    .fact-pill {
+      background:var(--green-pale); border-left:4px solid var(--green-light);
+      border-radius:8px; padding:1rem 1.2rem; margin-bottom:1rem;
+    }
+
+    /* ── TIMELINE (Developments) ── */
+    .timeline { position:relative; padding-left:2.5rem; }
+    .timeline::before { content:''; position:absolute; left:.75rem; top:0; bottom:0; width:3px; background:linear-gradient(to bottom, var(--green-light), var(--water-blue)); border-radius:2px; }
+    .timeline-item { position:relative; margin-bottom:2rem; }
+    .timeline-dot { position:absolute; left:-2rem; top:.2rem; width:16px; height:16px; border-radius:50%; background:var(--water-blue); border:3px solid var(--green-deep); }
+    .timeline-card { background:#fff; border-radius:12px; padding:1.2rem 1.5rem; box-shadow:0 2px 16px rgba(26,58,42,.08); }
+
+    /* ── GUIDE STEPS ── */
+    .step-num { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--green-light),var(--water-blue)); color:#fff; font-family:'Playfair Display',serif; font-size:1.3rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+    /* ── CONTACT ── */
+    .contact-form .form-control, .contact-form .form-select {
+      border:2px solid var(--green-pale); border-radius:10px;
+      padding:.75rem 1rem; font-family:'DM Sans',sans-serif;
+    }
+    .contact-form .form-control:focus { border-color:var(--green-light); box-shadow:0 0 0 3px rgba(82,183,136,.15); }
+
+    /* ── MAP ── */
+    #map-container { background:var(--green-pale); border-radius:16px; overflow:hidden; min-height:260px; display:flex; align-items:center; justify-content:center; position:relative; }
+    #map-iframe { width:100%; height:300px; border:none; border-radius:16px; }
+
+    /* ── FOOTER ── */
+    footer { background:var(--green-deep); color:#b7e4c7; padding:2.5rem 0; margin-top:4rem; }
+    footer a { color:var(--water-blue); text-decoration:none; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background:linear-gradient(135deg, var(--green-deep), var(--green-mid));
+      color:#fff; padding:4rem 0 3rem; text-align:center;
+    }
+    .page-hero h1 { font-size:2.8rem; }
+    .page-hero p { color:#b7e4c7; }
+
+    /* ── ABOUT ── */
+    .about-box { background:linear-gradient(135deg,#f0faf3,#e0f4ff); border-radius:20px; padding:2.5rem; }
+
+    /* utility */
+    .section-pad { padding:5rem 0; }
+    .bg-cream { background:var(--cream); }
+    .bg-white-card { background:#fff; }
+    .text-green { color:var(--green-mid) !important; }
+    .text-water { color:var(--water-dark) !important; }
+    .badge-eco { background:var(--green-pale); color:var(--green-mid); font-size:.8rem; font-weight:600; border-radius:50px; padding:.3rem .9rem; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#" onclick="showPage('home')">
+      <i class="bi bi-droplet-half me-1"></i>Aqua<span>Save</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('home')"><i class="bi bi-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('categories')"><i class="bi bi-grid me-1"></i>Categories</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('residential')"><i class="bi bi-house-door me-1"></i>Residential</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('commercial')"><i class="bi bi-building me-1"></i>Commercial</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('facts')"><i class="bi bi-bar-chart me-1"></i>Facts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('guide')"><i class="bi bi-book me-1"></i>Usage Guide</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('developments')"><i class="bi bi-rocket me-1"></i>Developments</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('contact')"><i class="bi bi-envelope me-1"></i>Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="showPage('about')"><i class="bi bi-info-circle me-1"></i>About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════ PAGE: HOME ═══════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="rain-drops" id="rainDrops"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <span class="badge bg-success mb-3 py-2 px-3" style="font-size:.85rem;"><i class="bi bi-leaf me-1"></i>Sustainable Living</span>
+          <h1 class="hero-title">Harvest the <span>Rain.</span><br>Save the <span>Future.</span></h1>
+          <p class="hero-sub mt-3 mb-4">Rainwater harvesting transforms every drop of rain into a precious resource — reducing scarcity, flooding, and your water bills.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-aqua btn-lg" onclick="showPage('categories')"><i class="bi bi-arrow-right-circle me-2"></i>Explore Solutions</button>
+            <button class="btn btn-outline-aqua btn-lg" onclick="showPage('about')">Learn More</button>
+          </div>
+        </div>
+        <div class="col-lg-6 d-none d-lg-flex justify-content-center mt-4 mt-lg-0">
+          <div style="width:320px;height:320px;border-radius:50%;background:rgba(72,202,228,.1);border:2px solid rgba(72,202,228,.3);display:flex;align-items:center;justify-content:center;font-size:10rem;">
+            <i class="bi bi-cloud-rain text-info"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="py-4">
+    <div class="container">
+      <div class="stat-bar">
+        <div class="row text-center g-3">
+          <div class="col-6 col-md-3">
+            <div class="stat-number">40%</div>
+            <div class="small">Water Bill Savings</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">2B+</div>
+            <div class="small">People Face Scarcity</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">30%</div>
+            <div class="small">Flood Reduction</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number">50yr</div>
+            <div class="small">Proven Technology</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technique Cards -->
+  <section class="section-pad bg-cream">
+    <div class="container">
+      <div class="section-header">
+        <h2>Core Techniques</h2>
+        <p>Proven methods used worldwide to capture and store rainwater efficiently</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3" onclick="showPage('residential')">
+          <div class="eco-card p-4" style="cursor:pointer">
+            <div class="card-icon icon-green"><i class="bi bi-house-fill"></i></div>
+            <h5>Rooftop Collection</h5>
+            <p class="text-muted small">Capture rainwater from rooftop surfaces and direct it to storage systems through gutters and pipes.</p>
+            <span class="badge-eco">Residential</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" onclick="showPage('commercial')">
+          <div class="eco-card p-4" style="cursor:pointer">
+            <div class="card-icon icon-blue"><i class="bi bi-building-fill"></i></div>
+            <h5>Surface Runoff</h5>
+            <p class="text-muted small">Collect rainwater flowing over land surface and redirect it to recharge pits or large tanks.</p>
+            <span class="badge-eco">Commercial</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" onclick="showPage('facts')">
+          <div class="eco-card p-4" style="cursor:pointer">
+            <div class="card-icon icon-green"><i class="bi bi-funnel-fill"></i></div>
+            <h5>Filtration Systems</h5>
+            <p class="text-muted small">Multi-stage filtration purifies collected water — making it safe for various household and commercial uses.</p>
+            <span class="badge-eco">Technology</span>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3" onclick="showPage('guide')">
+          <div class="eco-card p-4" style="cursor:pointer">
+            <div class="card-icon icon-blue"><i class="bi bi-arrows-angle-contract"></i></div>
+            <h5>Groundwater Recharge</h5>
+            <p class="text-muted small">Allow harvested water to percolate into the ground, replenishing aquifers and water tables naturally.</p>
+            <span class="badge-eco">Eco-Method</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Section -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <h2 style="font-size:2.2rem;color:var(--green-deep);">Why Harvest Rainwater?</h2>
+          <p class="text-muted">With climate change intensifying droughts and water crises around the world, rainwater harvesting is no longer optional — it's essential.</p>
+          <div class="mt-4 d-flex flex-column gap-3">
+            <div class="d-flex align-items-start gap-3">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-check2 text-success fw-bold"></i>
+              </div>
+              <div><strong>Reduce Water Bills</strong> — Save up to 40% on municipal water costs annually.</div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-check2 text-success fw-bold"></i>
+              </div>
+              <div><strong>Prevent Flooding</strong> — Reduces surface runoff and urban flooding risk.</div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-check2 text-success fw-bold"></i>
+              </div>
+              <div><strong>Eco-Friendly</strong> — Zero carbon footprint; 100% natural resource.</div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="bi bi-check2 text-success fw-bold"></i>
+              </div>
+              <div><strong>Water Independence</strong> — Less reliance on municipal supply during shortages.</div>
+            </div>
+          </div>
+          <button class="btn btn-aqua mt-4" onclick="showPage('facts')">Explore Facts <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="eco-card p-4 text-center" style="background:linear-gradient(135deg,var(--green-pale),#fff);">
+                <i class="bi bi-droplet display-4 text-success"></i>
+                <h6 class="mt-2">Soft Water</h6>
+                <p class="small text-muted">Low mineral content — great for plants & laundry</p>
+              </div>
+            </div>
+            <div class="col-6 mt-4">
+              <div class="eco-card p-4 text-center" style="background:linear-gradient(135deg,#caf0f8,#fff);">
+                <i class="bi bi-lightning-charge display-4" style="color:var(--water-dark)"></i>
+                <h6 class="mt-2">Free Energy</h6>
+                <p class="small text-muted">Gravity-fed systems need no electricity to run</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="eco-card p-4 text-center" style="background:linear-gradient(135deg,#caf0f8,#fff);">
+                <i class="bi bi-shield-check display-4" style="color:var(--water-dark)"></i>
+                <h6 class="mt-2">Emergency Use</h6>
+                <p class="small text-muted">Stored water available during supply disruptions</p>
+              </div>
+            </div>
+            <div class="col-6 mt-4">
+              <div class="eco-card p-4 text-center" style="background:linear-gradient(135deg,var(--green-pale),#fff);">
+                <i class="bi bi-tree display-4 text-success"></i>
+                <h6 class="mt-2">Recharge Aquifers</h6>
+                <p class="small text-muted">Percolation methods replenish groundwater levels</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════ PAGE: CATEGORIES ═══════════════════════════ -->
+<div id="page-categories" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-grid me-2"></i>Choose Your Category</h1>
+      <p>Solutions tailored for homes and large-scale commercial buildings</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-6" onclick="showPage('residential')" style="cursor:pointer">
+          <div class="cat-card cat-residential rounded-4">
+            <div class="overlay"></div>
+            <div class="cat-icon"><i class="bi bi-house-fill"></i></div>
+            <div class="label"><i class="bi bi-house-door me-2"></i>Residential Area</div>
+          </div>
+          <div class="eco-card p-4 mt-3">
+            <h5 class="text-green">For Homes & Apartments</h5>
+            <p class="text-muted small">Compact, affordable systems designed for individual houses, villas, and apartment buildings. Includes rooftop gutters, storage tanks, and simple filtration.</p>
+            <ul class="list-unstyled small text-muted">
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Rooftop collection gutters</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Underground cisterns</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Home filtration units</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Garden irrigation systems</li>
+            </ul>
+            <button class="btn btn-aqua w-100 mt-2">View Residential Solutions →</button>
+          </div>
+        </div>
+        <div class="col-md-6" onclick="showPage('commercial')" style="cursor:pointer">
+          <div class="cat-card cat-commercial rounded-4">
+            <div class="overlay"></div>
+            <div class="cat-icon"><i class="bi bi-building-fill"></i></div>
+            <div class="label"><i class="bi bi-building me-2"></i>Commercial Area</div>
+          </div>
+          <div class="eco-card p-4 mt-3">
+            <h5 class="text-water">For Offices & Buildings</h5>
+            <p class="text-muted small">Industrial-scale systems for office complexes, factories, schools, and large commercial setups. Maximises collection area and storage capacity.</p>
+            <ul class="list-unstyled small text-muted">
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Large-scale storage tanks</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Underground reservoirs</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Advanced filtration plants</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Smart water management</li>
+            </ul>
+            <button class="btn btn-primary w-100 mt-2">View Commercial Solutions →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: RESIDENTIAL ═══════════════════════════ -->
+<div id="page-residential" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-house-door me-2"></i>Residential Solutions</h1>
+      <p>Smart, affordable rainwater systems for every home</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="eco-card h-100">
+            <div style="background:linear-gradient(135deg,var(--green-mid),var(--green-light));padding:2rem;text-align:center;">
+              <i class="bi bi-house-fill display-3 text-white"></i>
+            </div>
+            <div class="p-4">
+              <h5>Rooftop Collection System</h5>
+              <p class="text-muted small">Rain falling on your roof is channeled via gutters and downpipes into a first-flush diverter that discards the initial dirty water, then into a storage tank.</p>
+              <div class="mt-3">
+                <div class="d-flex justify-content-between small mb-2"><span>Efficiency</span><strong>90%</strong></div>
+                <div class="progress mb-3" style="height:6px;"><div class="progress-bar bg-success" style="width:90%"></div></div>
+                <div class="d-flex justify-content-between small mb-2"><span>Cost</span><strong>Low</strong></div>
+                <div class="progress" style="height:6px;"><div class="progress-bar bg-success" style="width:35%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="eco-card h-100">
+            <div style="background:linear-gradient(135deg,var(--water-dark),var(--water-blue));padding:2rem;text-align:center;">
+              <i class="bi bi-droplet-fill display-3 text-white"></i>
+            </div>
+            <div class="p-4">
+              <h5>Storage Tank Systems</h5>
+              <p class="text-muted small">Above-ground or underground tanks made from polyethylene, concrete, or fibreglass store your collected rainwater safely for months.</p>
+              <div class="mt-3">
+                <div class="d-flex justify-content-between small mb-2"><span>Capacity</span><strong>500–5000L</strong></div>
+                <div class="progress mb-3" style="height:6px;"><div class="progress-bar" style="width:70%;background:var(--water-blue)"></div></div>
+                <div class="d-flex justify-content-between small mb-2"><span>Durability</span><strong>25+ years</strong></div>
+                <div class="progress" style="height:6px;"><div class="progress-bar" style="width:85%;background:var(--water-blue)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="eco-card h-100">
+            <div style="background:linear-gradient(135deg,#6a994e,#a7c957);padding:2rem;text-align:center;">
+              <i class="bi bi-funnel display-3 text-white"></i>
+            </div>
+            <div class="p-4">
+              <h5>Home Filtration System</h5>
+              <p class="text-muted small">A 3-stage filter (sediment → carbon → UV/RO) removes dirt, chemicals, and pathogens making the water suitable for drinking and cooking.</p>
+              <div class="mt-3">
+                <span class="badge tag-green me-1">Sediment Filter</span>
+                <span class="badge tag-blue me-1">Carbon Block</span>
+                <span class="badge tag-green">UV Light</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="mt-5">
+        <h3 class="mb-4">Recommended Products</h3>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead style="background:var(--green-deep);color:#fff;">
+              <tr>
+                <th>Product</th><th>Type</th><th>Capacity</th><th>Best For</th><th>Benefit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Poly Tank 1000L</strong></td><td><span class="product-tag tag-green">Storage</span></td><td>1000 Litres</td><td>Single homes</td><td>Lightweight, UV resistant</td></tr>
+              <tr><td><strong>First-Flush Diverter</strong></td><td><span class="product-tag tag-blue">Filtration</span></td><td>—</td><td>Rooftop systems</td><td>Removes first dirty flow</td></tr>
+              <tr><td><strong>3-Stage Filter Kit</strong></td><td><span class="product-tag tag-green">Purification</span></td><td>—</td><td>Drinking water</td><td>99.9% contaminant removal</td></tr>
+              <tr><td><strong>HDPE Underground Cistern</strong></td><td><span class="product-tag tag-blue">Storage</span></td><td>3000 Litres</td><td>Tight spaces</td><td>Saves garden area</td></tr>
+              <tr><td><strong>Garden Drip Irrigation</strong></td><td><span class="product-tag tag-green">Distribution</span></td><td>—</td><td>Gardening</td><td>70% less water use</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: COMMERCIAL ═══════════════════════════ -->
+<div id="page-commercial" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,#023e8a,#0077b6);">
+    <div class="container">
+      <h1><i class="bi bi-building me-2"></i>Commercial Solutions</h1>
+      <p>Large-scale infrastructure for offices, factories & institutions</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="eco-card p-4 h-100">
+            <div class="card-icon icon-blue"><i class="bi bi-database-fill"></i></div>
+            <h5>Large Storage Systems</h5>
+            <p class="text-muted small">Concrete or steel tanks with 50,000–500,000 litre capacity suitable for commercial complexes, hotels, and factories.</p>
+            <div class="mt-3 p-3 rounded" style="background:var(--green-pale);">
+              <small><strong>Capacity Range:</strong> 50,000 – 500,000 L</small><br>
+              <small><strong>Material:</strong> Reinforced Concrete / GRP</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="eco-card p-4 h-100">
+            <div class="card-icon icon-green"><i class="bi bi-layers-fill"></i></div>
+            <h5>Underground Tanks</h5>
+            <p class="text-muted small">Buried below parking lots or landscaped areas — invisible and space-efficient for urban commercial developments.</p>
+            <div class="mt-3 p-3 rounded" style="background:var(--green-pale);">
+              <small><strong>Depth:</strong> 2–6 metres below ground</small><br>
+              <small><strong>Lifespan:</strong> 40–50 years</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="eco-card p-4 h-100">
+            <div class="card-icon icon-blue"><i class="bi bi-diagram-3-fill"></i></div>
+            <h5>Drainage Collection</h5>
+            <p class="text-muted small">Channel systems on roads and hardscaped areas funnel surface runoff into treatment facilities for reuse.</p>
+            <div class="mt-3 p-3 rounded" style="background:var(--green-pale);">
+              <small><strong>Collection Area:</strong> 1000+ m²</small><br>
+              <small><strong>Treatment:</strong> Sedimentation + Filtration</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="eco-card p-4 h-100">
+            <div class="card-icon icon-green"><i class="bi bi-cpu-fill"></i></div>
+            <h5>Smart IoT Monitoring</h5>
+            <p class="text-muted small">Sensors and dashboards track water levels, quality, pump status, and consumption in real-time via mobile app.</p>
+            <div class="mt-3"><span class="badge tag-green me-1">Real-time</span><span class="badge tag-blue">IoT</span></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="eco-card p-4 h-100">
+            <div class="card-icon icon-blue"><i class="bi bi-recycle"></i></div>
+            <h5>Greywater Recycling</h5>
+            <p class="text-muted small">Combines rainwater with treated greywater to maximise water reuse efficiency across the whole building.</p>
+            <div class="mt-3"><span class="badge tag-green me-1">Zero-Waste</span><span class="badge tag-blue">LEED Certified</span></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="eco-card p-4 h-100">
+            <div class="card-icon icon-green"><i class="bi bi-water"></i></div>
+            <h5>Recharge Pit Systems</h5>
+            <p class="text-muted small">Percolation wells and bore recharge allow excess harvested water to recharge groundwater tables naturally.</p>
+            <div class="mt-3"><span class="badge tag-green me-1">Groundwater</span><span class="badge tag-blue">Eco-Recharge</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: FACTS ═══════════════════════════ -->
+<div id="page-facts" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-bar-chart me-2"></i>Facts & Methods</h1>
+      <p>The science and statistics behind rainwater harvesting</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <h3 class="mb-4">What is Rainwater Harvesting?</h3>
+          <p>Rainwater harvesting is the collection, storage, and use of rainwater that falls on rooftops, land surfaces, and catchment areas — instead of letting it run off into drains or evaporate.</p>
+          <div class="fact-pill"><i class="bi bi-info-circle-fill text-success me-2"></i><strong>Global Fact:</strong> Only 0.3% of Earth's water is accessible freshwater. Every litre of rain matters.</div>
+          <div class="fact-pill"><i class="bi bi-info-circle-fill text-success me-2"></i><strong>Pakistan Fact:</strong> Average annual rainfall in Karachi is 196mm — enough to harvest 1,960 litres per 100m² of roof.</div>
+          <div class="fact-pill"><i class="bi bi-info-circle-fill text-success me-2"></i><strong>Economy:</strong> A family of 4 can save Rs. 15,000–25,000/year in water costs with a basic home system.</div>
+          <div class="fact-pill"><i class="bi bi-info-circle-fill text-success me-2"></i><strong>Environment:</strong> Reduces urban flooding by capturing 25–40% of rooftop runoff during heavy rain events.</div>
+        </div>
+        <div class="col-lg-6">
+          <h3 class="mb-4">Key Methods Explained</h3>
+          <div class="accordion" id="methodsAccordion">
+            <div class="accordion-item border-0 mb-3" style="border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#m1" style="background:var(--green-pale);font-weight:600;">
+                  <i class="bi bi-house me-2 text-success"></i>Rooftop Catchment
+                </button>
+              </h2>
+              <div id="m1" class="accordion-collapse collapse show" data-bs-parent="#methodsAccordion">
+                <div class="accordion-body small text-muted">Rooftop catchment uses the roof as a collection surface. Water flows through gutters → downpipes → first-flush diverter → storage tank. Most efficient for individual homes. Efficiency depends on roof material and slope.</div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 mb-3" style="border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m2" style="background:var(--green-pale);font-weight:600;">
+                  <i class="bi bi-align-bottom me-2 text-success"></i>Surface Runoff Collection
+                </button>
+              </h2>
+              <div id="m2" class="accordion-collapse collapse" data-bs-parent="#methodsAccordion">
+                <div class="accordion-body small text-muted">Rainwater flowing over paved or unpaved land is channelled via drains into large collection ponds or underground tanks. Requires sedimentation treatment before use. Best for agricultural and commercial applications.</div>
+              </div>
+            </div>
+            <div class="accordion-item border-0 mb-3" style="border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m3" style="background:var(--green-pale);font-weight:600;">
+                  <i class="bi bi-layers me-2 text-success"></i>Groundwater Recharge
+                </button>
+              </h2>
+              <div id="m3" class="accordion-collapse collapse" data-bs-parent="#methodsAccordion">
+                <div class="accordion-body small text-muted">Rather than storing, harvested water is directed into percolation pits or bore wells to recharge underground aquifers. This stabilises groundwater levels and prevents land subsidence over decades.</div>
+              </div>
+            </div>
+            <div class="accordion-item border-0" style="border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08)">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m4" style="background:var(--green-pale);font-weight:600;">
+                  <i class="bi bi-check2-all me-2 text-success"></i>Check Dam / Contour Bunding
+                </button>
+              </h2>
+              <div id="m4" class="accordion-collapse collapse" data-bs-parent="#methodsAccordion">
+                <div class="accordion-body small text-muted">Small dams or earthen ridges built across slopes slow water flow, increasing infiltration time. Widely used in rural and peri-urban areas for agricultural water security.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: GUIDE ═══════════════════════════ -->
+<div id="page-guide" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-book me-2"></i>Usage Guide</h1>
+      <p>How to put your harvested rainwater to best use</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <h2>From Collection to Use</h2>
+        <p>Follow these steps to safely use your harvested rainwater for maximum benefit</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="step-num">1</div>
+            <div class="eco-card p-3 flex-fill"><h6 class="mb-1">Gardening & Irrigation</h6><p class="small text-muted mb-0">Directly use unfiltered or lightly filtered water for garden watering, reducing tap water consumption by up to 50%. Plants actually prefer soft rainwater over chlorinated tap water.</p></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="step-num">2</div>
+            <div class="eco-card p-3 flex-fill"><h6 class="mb-1">Toilet Flushing</h6><p class="small text-muted mb-0">Toilet flushing uses 30% of household water. Connect your tank to toilet cisterns for zero-cost flushing — sediment-filtered water is adequate for this purpose.</p></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="step-num">3</div>
+            <div class="eco-card p-3 flex-fill"><h6 class="mb-1">Car & Surface Washing</h6><p class="small text-muted mb-0">Washing cars, driveways, and outdoor surfaces requires no special filtration. Use stored rainwater freely for these tasks — saves thousands of litres monthly.</p></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="step-num">4</div>
+            <div class="eco-card p-3 flex-fill"><h6 class="mb-1">Laundry</h6><p class="small text-muted mb-0">Soft rainwater is excellent for laundry — it requires less detergent, produces better lather, and extends the life of washing machines by reducing limescale buildup.</p></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="step-num">5</div>
+            <div class="eco-card p-3 flex-fill"><h6 class="mb-1">Cleaning & Mopping</h6><p class="small text-muted mb-0">Household cleaning — floors, bathrooms, windows — can use filtered tank water. No special treatment needed beyond basic sedimentation and carbon filtration.</p></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-4">
+            <div class="step-num">6</div>
+            <div class="eco-card p-3 flex-fill"><h6 class="mb-1">Drinking & Cooking (After Treatment)</h6><p class="small text-muted mb-0">After multi-stage filtration (sediment → carbon → UV sterilisation), harvested rainwater meets WHO drinking water standards and is safe for cooking and consumption.</p></div>
+          </div>
+          <div class="eco-card p-4 mt-2" style="background:linear-gradient(135deg,var(--green-pale),#e0f4ff);">
+            <h6><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Safety Reminder</h6>
+            <ul class="list-unstyled small text-muted mb-0">
+              <li class="mb-1">✔ Always use first-flush diverters</li>
+              <li class="mb-1">✔ Clean storage tanks every 6 months</li>
+              <li class="mb-1">✔ Test drinking water quarterly</li>
+              <li class="mb-1">✔ Keep tank covers sealed to prevent mosquitoes</li>
+              <li>✔ Avoid collection near heavily polluted areas</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: DEVELOPMENTS ═══════════════════════════ -->
+<div id="page-developments" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-rocket me-2"></i>Latest Developments</h1>
+      <p>Cutting-edge innovations and government initiatives in water harvesting</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-7">
+          <h3 class="mb-4">Innovation Timeline</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="badge tag-blue mb-2">2024</span>
+                <h6>AI-Powered Water Management</h6>
+                <p class="small text-muted mb-0">Machine learning algorithms now predict rainfall and automatically manage pump schedules, valve controls, and tank levels — reducing human intervention by 80%.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="badge tag-green mb-2">2023</span>
+                <h6>Pakistan NRWH Policy 2023</h6>
+                <p class="small text-muted mb-0">Pakistan's National Rainwater Harvesting Policy mandated RWH systems for all new commercial buildings above 500m² — a major step in urban water sustainability.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="badge tag-blue mb-2">2023</span>
+                <h6>Solar-Powered Atmospheric Water Generators</h6>
+                <p class="small text-muted mb-0">New devices that pull moisture directly from air (even in arid climates) using solar energy — supplementing rainfall-based systems in dry seasons.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="badge tag-green mb-2">2022</span>
+                <h6>Nanotechnology Filtration</h6>
+                <p class="small text-muted mb-0">Nano-membrane filters with 0.001-micron pores can now remove viruses and heavy metals from rainwater at near-zero energy cost — enabling direct drinking without boiling.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="badge tag-blue mb-2">2021</span>
+                <h6>Green Roof & Bioretention</h6>
+                <p class="small text-muted mb-0">Living rooftops with vegetation layers absorb and slow rainwater, reducing runoff by 50–80% while improving urban heat island effects simultaneously.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <h3 class="mb-4">Smart Technologies</h3>
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="eco-card p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="card-icon icon-blue mb-0"><i class="bi bi-wifi"></i></div>
+                  <div><h6 class="mb-1">IoT Sensor Networks</h6><p class="small text-muted mb-0">Real-time monitoring of water quality, pH, turbidity, and tank levels via smartphone dashboards.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="eco-card p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="card-icon icon-green mb-0"><i class="bi bi-sun-fill"></i></div>
+                  <div><h6 class="mb-1">Solar Pump Systems</h6><p class="small text-muted mb-0">Off-grid solar-powered pumps distribute harvested water without electricity bills.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="eco-card p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="card-icon icon-blue mb-0"><i class="bi bi-graph-up-arrow"></i></div>
+                  <div><h6 class="mb-1">Predictive Analytics</h6><p class="small text-muted mb-0">AI forecasts demand and rainfall to optimise storage and prevent overflow or shortage.</p></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="eco-card p-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="card-icon icon-green mb-0"><i class="bi bi-geo-alt-fill"></i></div>
+                  <div><h6 class="mb-1">GIS Catchment Mapping</h6><p class="small text-muted mb-0">Satellite-based mapping identifies optimal harvesting zones and estimates collection potential for entire cities.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: CONTACT ═══════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-envelope me-2"></i>Contact Us</h1>
+      <p>Get in touch — we're here to help with your rainwater project</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Form -->
+        <div class="col-lg-7">
+          <div class="eco-card p-4 p-md-5 contact-form">
+            <h3 class="mb-4">Send a Message</h3>
+            <div class="mb-3">
+              <label class="form-label fw-600">Full Name</label>
+              <input type="text" class="form-control" placeholder="Your name" id="cf-name"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="your@email.com" id="cf-email"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" placeholder="+92 300 0000000" id="cf-phone"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Project Type</label>
+              <select class="form-select" id="cf-type">
+                <option value="">Select…</option>
+                <option>Residential Home</option>
+                <option>Apartment Complex</option>
+                <option>Commercial Building</option>
+                <option>Industrial Facility</option>
+                <option>School / Institution</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" placeholder="Describe your requirements…" id="cf-msg"></textarea>
+            </div>
+            <button class="btn btn-aqua w-100 py-3" onclick="submitForm()">
+              <i class="bi bi-send me-2"></i>Send Message
+            </button>
+            <div id="form-success" class="alert alert-success mt-3 d-none">
+              <i class="bi bi-check-circle-fill me-2"></i>Message sent! We'll reply within 24 hours.
+            </div>
+          </div>
+        </div>
+
+        <!-- Info + Map -->
+        <div class="col-lg-5">
+          <h3 class="mb-4">Our Office</h3>
+          <div class="d-flex flex-column gap-3 mb-4">
+            <div class="eco-card p-3 d-flex align-items-center gap-3">
+              <div class="card-icon icon-green mb-0"><i class="bi bi-geo-alt-fill"></i></div>
+              <div><strong>Address</strong><br><small class="text-muted">Block 5, Clifton, Karachi, Pakistan</small></div>
+            </div>
+            <div class="eco-card p-3 d-flex align-items-center gap-3">
+              <div class="card-icon icon-blue mb-0"><i class="bi bi-telephone-fill"></i></div>
+              <div><strong>Phone</strong><br><small class="text-muted">+92 21 111 000 999</small></div>
+            </div>
+            <div class="eco-card p-3 d-flex align-items-center gap-3">
+              <div class="card-icon icon-green mb-0"><i class="bi bi-envelope-fill"></i></div>
+              <div><strong>Email</strong><br><small class="text-muted">info@aquasave.pk</small></div>
+            </div>
+          </div>
+
+          <!-- GeoLocation Map -->
+          <div class="eco-card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong>Your Location</strong>
+              <button class="btn btn-sm btn-aqua" onclick="getLocation()"><i class="bi bi-crosshair me-1"></i>Detect</button>
+            </div>
+            <div id="map-container">
+              <div id="map-placeholder" class="text-center p-4">
+                <i class="bi bi-map display-4 text-muted"></i>
+                <p class="text-muted small mt-2">Click "Detect" to find your location</p>
+              </div>
+              <iframe id="map-iframe" class="d-none" allowfullscreen></iframe>
+            </div>
+            <div id="geo-status" class="small text-muted mt-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ PAGE: ABOUT ═══════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="container">
+      <h1><i class="bi bi-info-circle me-2"></i>About Rainwater Harvesting</h1>
+      <p>History, importance, and the mission of AquaSave</p>
+    </div>
+  </div>
+  <section class="section-pad">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="about-box">
+            <h3>A Practice as Old as Civilisation</h3>
+            <p>Rainwater harvesting dates back over 4,000 years. Ancient civilisations in the Middle East, India, and China built elaborate cisterns, stepwells, and check dams long before modern plumbing existed.</p>
+            <p>Today, with 2 billion people lacking safe drinking water and climate change intensifying droughts, this ancient wisdom is being reinvented with modern technology — from IoT sensors to nano-filtration.</p>
+            <div class="row text-center mt-4 g-3">
+              <div class="col-4">
+                <div class="stat-number" style="font-size:2rem;color:var(--green-mid);">4000</div>
+                <small class="text-muted">Years of history</small>
+              </div>
+              <div class="col-4">
+                <div class="stat-number" style="font-size:2rem;color:var(--green-mid);">2B+</div>
+                <small class="text-muted">People need it</small>
+              </div>
+              <div class="col-4">
+                <div class="stat-number" style="font-size:2rem;color:var(--green-mid);">50+</div>
+                <small class="text-muted">Countries use it</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <h3 class="mb-3">Our Mission</h3>
+          <p>AquaSave is dedicated to spreading awareness and practical knowledge about rainwater harvesting across Pakistan and beyond. We believe every household can contribute to water conservation.</p>
+          <div class="row g-3 mt-2">
+            <div class="col-6">
+              <div class="eco-card p-3 text-center">
+                <i class="bi bi-lightbulb-fill display-5 text-warning"></i>
+                <h6 class="mt-2">Education</h6>
+                <p class="small text-muted">Free resources for all</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="eco-card p-3 text-center">
+                <i class="bi bi-people-fill display-5 text-success"></i>
+                <h6 class="mt-2">Community</h6>
+                <p class="small text-muted">Building water-secure communities</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="eco-card p-3 text-center">
+                <i class="bi bi-globe display-5" style="color:var(--water-dark)"></i>
+                <h6 class="mt-2">Environment</h6>
+                <p class="small text-muted">Protecting natural water cycles</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="eco-card p-3 text-center">
+                <i class="bi bi-tools display-5 text-success"></i>
+                <h6 class="mt-2">Solutions</h6>
+                <p class="small text-muted">Practical systems for everyone</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 style="font-family:'Playfair Display',serif;color:var(--green-pale);">
+          <i class="bi bi-droplet-half me-1"></i>AquaSave
+        </h5>
+        <p class="small">Empowering communities to harvest rain and secure their water future.</p>
+      </div>
+      <div class="col-md-4">
+        <h6 style="color:var(--green-pale);">Quick Links</h6>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('categories')">Categories</a>
+          <a href="#" onclick="showPage('facts')">Facts</a>
+          <a href="#" onclick="showPage('guide')">Guide</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+        </div>
+      </div>
+    
+    <hr style="border-color:var(--green-mid);margin-top:2rem;"/>
+    <p class="text-center small mb-0" style="color:var(--text-muted);">© 2024 AquaSave — Rainwater Harvesting Awareness Project</p>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── PAGE NAVIGATION ── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    // Close mobile menu
+    const menu = document.getElementById('navMenu');
+    if (menu.classList.contains('show')) {
+      bootstrap.Collapse.getInstance(menu)?.hide();
+    }
+  }
+
+  /* ── RAIN ANIMATION ── */
+  (function createRain() {
+    const container = document.getElementById('rainDrops');
+    if (!container) return;
+    for (let i = 0; i < 60; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'drop';
+      const h = Math.random() * 60 + 20;
+      drop.style.cssText = `
+        left:${Math.random() * 100}%;
+        height:${h}px;
+        animation-duration:${Math.random() * 2 + 1}s;
+        animation-delay:${Math.random() * 3}s;
+        opacity:${Math.random() * 0.5 + 0.2};
+      `;
+      container.appendChild(drop);
+    }
+  })();
+
+  /* ── CONTACT FORM ── */
+  function submitForm() {
+    const name  = document.getElementById('cf-name').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const msg   = document.getElementById('cf-msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in Name, Email, and Message fields.');
+      return;
+    }
+    document.getElementById('form-success').classList.remove('d-none');
+    ['cf-name','cf-email','cf-phone','cf-msg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cf-type').selectedIndex = 0;
+  }
+
+  /* ── GEOLOCATION MAP ── */
+  function getLocation() {
+    const status = document.getElementById('geo-status');
+    if (!navigator.geolocation) {
+      status.textContent = '⚠ Geolocation not supported in this browser.';
+      return;
+    }
+    status.textContent = '📍 Detecting your location…';
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        const { latitude: lat, longitude: lng } = pos.coords;
+        status.textContent = `✅ Location found: ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+        const iframe = document.getElementById('map-iframe');
+        document.getElementById('map-placeholder').classList.add('d-none');
+        iframe.classList.remove('d-none');
+        iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&z=14&output=embed`;
+      },
+      err => {
+        // Fallback to Karachi
+        const lat = 24.8607, lng = 67.0011;
+        status.textContent = `📍 Showing default location: Karachi (${err.message})`;
+        const iframe = document.getElementById('map-iframe');
+        document.getElementById('map-placeholder').classList.add('d-none');
+        iframe.classList.remove('d-none');
+        iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&z=13&output=embed`;
+      }
+    );
+  }
+</script>
+</body>
+</html>
